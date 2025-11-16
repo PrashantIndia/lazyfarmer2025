@@ -1,1 +1,159 @@
-/* Add styles here */
+
+:root {
+    --color-background: oklch(12% 0.02 230);
+    --color-text: oklch(95% 0.01 230);
+    --color-primary: oklch(75% 0.28 150);
+    --color-primary-hover: oklch(80% 0.3 150);
+    --color-card-bg: oklch(18% 0.02 230 / 0.8);
+    --font-primary: "Amatic SC", cursive;
+    --font-secondary: "Nunito", sans-serif;
+    --glow-effect: 0 0 20px 5px oklch(75% 0.28 150 / 0.5);
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-secondary);
+    line-height: 1.6;
+    margin: 0;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at top, oklch(18% 0.02 230), oklch(10% 0.02 230));
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 2rem;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.hero {
+    margin: 2rem 0 4rem;
+}
+
+.logo-container {
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 15px oklch(75% 0.28 150 / 0.4));
+}
+
+.lazy-farmer-logo {
+    width: 180px;
+    height: auto;
+}
+
+h1 {
+    font-family: var(--font-primary);
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+    color: var(--color-primary);
+    text-shadow: 0 0 10px oklch(75% 0.28 150 / 0.5);
+}
+
+.motto {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    max-width: 65ch;
+    margin: 0 auto 3rem;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.option-card {
+    background-color: var(--color-card-bg);
+    color: var(--color-text);
+    padding: 2.5rem;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+    border: 1px solid oklch(30% 0.02 230);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.option-card:hover {
+    transform: translateY(-15px);
+    box-shadow: var(--glow-effect);
+    background-color: oklch(22% 0.02 230 / 0.9);
+}
+
+.card-icon {
+    margin-bottom: 1.5rem;
+    color: var(--color-primary);
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.option-card:hover .card-icon {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 10px oklch(75% 0.28 150 / 0.7));
+}
+
+.option-card h2 {
+    font-family: var(--font-secondary);
+    font-size: clamp(1.1rem, 2vw, 1.2rem);
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 5rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    opacity: 0.6;
+}
+
+.site-footer p {
+    margin: 0.5rem 0;
+}
+
+.social-links {
+    margin-bottom: 1rem;
+}
+
+.social-link {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 1.4rem;
+    margin: 0 1rem;
+    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--color-primary);
+    transform: scale(1.1);
+    text-shadow: 0 0 12px oklch(75% 0.28 150 / 0.7);
+}
+
+/* Animations */
+.anim-fade-in { animation: fadeIn 1.2s ease-out forwards; }
+.anim-slide-in-up { animation: slideInUp 1s ease-out forwards; opacity: 0; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
